@@ -15,24 +15,22 @@ class Config:
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    # Fail safely when essential configuration is missing
+    # Validate essential configuration
     if not SECRET_KEY:
         raise RuntimeError(
-            "SECRET_KEY is missing. Set it in your backend .env file."
+            "SECRET_KEY is missing. Set it in your backend environment."
         )
 
     if not SQLALCHEMY_DATABASE_URI:
         raise RuntimeError(
-            "DATABASE_URL is missing. Set it in your backend .env file."
+            "DATABASE_URL is missing. Set it in your backend environment."
         )
 
     # Session security
     SESSION_COOKIE_NAME = "finverse_session"
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
-    SESSION_COOKIE_SECURE = (
-        os.getenv("COOKIE_SECURE", "false").lower() == "true"
-    )
+    SESSION_COOKIE_SECURE = True
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
 
     # CSRF protection
