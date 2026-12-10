@@ -33,3 +33,4 @@ cookies.txt
 # Logs
 *.log
 *.backup
+.neon
